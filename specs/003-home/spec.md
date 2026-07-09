@@ -22,6 +22,13 @@ This feature consumes existing content (from the content model) and existing
 identity/config; it authors no new content of its own beyond what the owner has
 already provided (tagline, short bio).
 
+## Clarifications
+
+### Session 2026-07-09
+
+- Q: When more than one project is marked "featured," which one does Home preview? → A: The featured project with the most recent year; if several share the newest year, the first of those in the content's defined order.
+- Q: Which destinations does Home's quick-links block include? → A: All primary sections — Work (Portfolio), Writing (Diary), About, Now, and Contact.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Instantly understand who this is and reach the work (Priority: P1)
@@ -131,10 +138,13 @@ project, and that quick links to the site's key destinations are present.
   reachable in a single click and visible above the fold on a desktop viewport.
 - **FR-003**: Home MUST show a compact preview of a featured project, derived from
   the same project content as the Portfolio (no duplicated or re-authored content).
+  When more than one project is marked featured, Home MUST select the one with the
+  most recent year; if several share the newest year, it MUST select the first of
+  those in the content's defined order (a deterministic choice).
 - **FR-004**: Home MUST show a compact preview of the single most recent diary
   post, derived from the same diary content as the Diary section, selected by date.
-- **FR-005**: Home MUST provide a small set of quick links to the site's key
-  destinations (at minimum the primary areas: work, writing, and contact).
+- **FR-005**: Home MUST provide a set of quick links to the site's primary
+  destinations: Work (Portfolio), Writing (Diary), About, Now, and Contact.
 - **FR-006**: Each preview and quick link MUST navigate to its corresponding
   source page or item.
 - **FR-007**: Home MUST degrade gracefully when a source has no entries: a block
@@ -188,14 +198,16 @@ project, and that quick links to the site's key destinations are present.
 ## Assumptions
 
 - **Featured selection**: "featured project" means a project the owner has marked
-  as featured. If more than one is marked, Home surfaces one featured project for
-  the preview; if none is marked, the featured block is omitted (no automatic
-  fallback to an arbitrary project).
+  as featured. If more than one is marked, Home surfaces the featured project with
+  the most recent year (ties broken by content order, first wins — see FR-003); if
+  none is marked, the featured block is omitted (no automatic fallback to an
+  arbitrary project).
 - **Most-recent selection**: "most recent diary post" is the published post with
   the newest date; ties are not expected but would resolve deterministically.
-- **Quick links scope**: quick links point to the site's primary destinations
-  (work, writing, contact); the full profile/social link listing lives on the
-  dedicated Links page and is not duplicated in full on Home.
+- **Quick links scope**: quick links point to the site's primary destinations —
+  Work (Portfolio), Writing (Diary), About, Now, and Contact (see FR-005); the full
+  profile/social link listing lives on the dedicated Links page and is not
+  duplicated in full on Home.
 - **"Subtle way in"**: the "subtle way in" from the source brief is satisfied by
   the prominent Portfolio entry point (optionally paired with a restrained scroll
   cue); it is a design affordance, not a separate feature.
