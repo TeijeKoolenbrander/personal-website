@@ -12,14 +12,28 @@ links and social icons, all driven by `SiteConfig`. Includes active-route indica
 responsive/mobile behavior, keyboard accessibility, and placement of the theme toggle
 from Feature 000.
 
+## Clarifications
+
+### Session 2026-07-09
+
+- Q: What identity text should the footer show from `SiteConfig`? → A: The owner's name
+  only (linking Home) alongside the secondary links and social icons — no short bio in
+  the footer.
+- Q: Should social/profile links open in a new browser tab or the same tab? → A: A new
+  tab, with safe external-link attributes, keeping the visitor on the site.
+- Q: Besides the five primary nav items, should the header include a name/wordmark? → A:
+  Yes — the header shows the owner's name/wordmark (from `SiteConfig`) linking Home, in
+  addition to the nav items; it is distinct from the equal-footing primary items.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Reach any primary section from anywhere (Priority: P1)
 
 Wherever a visitor is on the site, a persistent primary navigation lets them jump to any
 of the main sections — Home, About, Portfolio, Diary, Contact — in a single click. The
-navigation also makes clear which section they are currently in. No single section looks
-more important than the others; they sit on equal footing.
+header also carries the owner's name/wordmark, which links back to Home. The navigation
+makes clear which section they are currently in. No single section looks more important
+than the others; they sit on equal footing.
 
 **Why this priority**: This is the core deliverable and the reason the feature exists —
 the site is only usable as a connected whole once every page can reach every other main
@@ -42,16 +56,19 @@ is visibly marked as active while the others are visually equal.
    active.
 4. **Given** the primary navigation, **When** it is inspected, **Then** no single item is
    visually emphasized above the others (equal footing).
+5. **Given** the header, **When** it renders, **Then** it shows the owner's name/wordmark
+   (from central configuration) linking to Home, distinct from the five primary items.
 
 ---
 
 ### User Story 2 - A data-driven footer with secondary links and socials (Priority: P2)
 
-Every page ends in a persistent footer that gathers the secondary destinations — Now and
-Links — together with the owner's social profile icons. The social icons and their
-destinations come entirely from the site's central configuration, so that adding,
-changing, or removing a social profile in that one place updates the footer everywhere
-with no other edits.
+Every page ends in a persistent footer that shows the owner's name (linking Home) and
+gathers the secondary destinations — Now and Links — together with the owner's social
+profile icons. The name, social icons, and their destinations come entirely from the
+site's central configuration, so that adding, changing, or removing a social profile in
+that one place updates the footer everywhere with no other edits. The social links open
+in a new tab so the visitor keeps their place on the site.
 
 **Why this priority**: The footer completes the site's chrome and surfaces the secondary
 pages and profiles that the primary nav intentionally leaves out. It builds on the
@@ -66,7 +83,8 @@ confirm the footer reflects the change with no layout edits.
 **Acceptance Scenarios**:
 
 1. **Given** any page, **When** it renders, **Then** the footer is present and shows the
-   secondary links Now and Links, each pointing to the correct destination.
+   owner's name (from central configuration, linking Home) and the secondary links Now
+   and Links, each pointing to the correct destination.
 2. **Given** the site's central configuration lists a set of social profiles, **When**
    the footer renders, **Then** it displays exactly those profiles as social icons, each
    linking to the configured destination, and no others.
@@ -75,6 +93,8 @@ confirm the footer reflects the change with no layout edits.
    with no other changes required.
 4. **Given** a social profile is omitted from the configuration, **When** the footer
    renders, **Then** no empty slot or broken icon is shown for it.
+5. **Given** any social profile link, **When** a visitor activates it, **Then** it opens
+   the destination profile in a new browser tab with safe external-link attributes.
 
 ---
 
@@ -158,8 +178,15 @@ visible focus state.
   primary navigation and footer as semantic navigation landmarks.
 - **FR-010**: When a social profile is absent from the configuration, the footer MUST omit
   it entirely without leaving an empty slot, placeholder, or broken link.
-- **FR-011**: The chrome's identity-related text (such as any name or short bio shown in
-  the footer) MUST be sourced from the site's central configuration rather than hardcoded.
+- **FR-011**: The footer MUST show the owner's name (sourced from the central
+  configuration) linking to Home; it MUST NOT show the short bio. Any identity text in the
+  chrome MUST come from the central configuration rather than being hardcoded.
+- **FR-012**: Social/profile links MUST open the destination in a new browser tab, using
+  safe external-link attributes so the visitor keeps their place on the site.
+- **FR-013**: The header MUST include the owner's name/wordmark (sourced from the central
+  configuration) linking to Home, in addition to the primary navigation items; this
+  wordmark is distinct from the five equal-footing primary items and MUST NOT count as
+  emphasizing any one section.
 
 ### Key Entities
 
@@ -210,12 +237,14 @@ visible focus state.
 - **The current social set is GitHub, LinkedIn, Instagram, Spotify, and NetEase** (per
   `planning/CONTENT.md` §2), but the exact set is determined at build time by whatever
   `SiteConfig` defines — this spec does not fix the list.
-- **The footer may also show identity text** (the owner's name and/or short bio from
-  `SiteConfig`), sourced from central configuration; the primary content of the footer is
-  the secondary links and social icons.
-- **External social/profile links behave as external links** (opening the destination
-  profile) following standard, accessible link conventions; no tracking or third-party
-  scripts are introduced (privacy by default).
+- **The footer shows the owner's name (linking Home)** from `SiteConfig`, not the short
+  bio; its primary content is the secondary links (Now, Links) and social icons.
+  (Clarified 2026-07-09.)
+- **The header includes the owner's name/wordmark** (from `SiteConfig`) linking Home, in
+  addition to the five primary nav items and the theme toggle. (Clarified 2026-07-09.)
+- **External social/profile links open in a new tab** with safe external-link attributes,
+  following accessible link conventions; no tracking or third-party scripts are introduced
+  (privacy by default). (Clarified 2026-07-09.)
 - **Out of scope for this feature** (owned elsewhere): the destination pages themselves
   (Features 003–010), the theme toggle implementation (Feature 000), and the content
   values behind `SiteConfig`/links (owner-provided, Feature 001 / `planning/CONTENT.md`).

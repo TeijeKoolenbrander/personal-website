@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -9,12 +10,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </a>
 
       <div className="flex min-h-screen flex-col bg-bg text-fg">
-        {/* Header region: hosts the theme toggle now; Feature 002 adds nav here. */}
+        {/* Header region: name wordmark + global nav + theme toggle (Feature 002). */}
         <header className="border-b border-border">
-          <div className="mx-auto flex w-full max-w-[var(--measure)] items-center justify-between px-[var(--gutter)] py-4">
-            <span className="font-bold">Teije Koolenbrander</span>
-            <ThemeToggle />
-          </div>
+          <SiteHeader />
         </header>
 
         <main
@@ -24,9 +22,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
           {children}
         </main>
 
-        {/* Footer placeholder; Feature 002 adds footer nav + socials. */}
+        {/* Footer region: secondary nav + socials from SiteConfig (Feature 002). */}
         <footer className="border-t border-border">
-          <div className="mx-auto w-full max-w-[var(--measure)] px-[var(--gutter)] py-6 text-sm text-muted" />
+          <SiteFooter />
         </footer>
       </div>
     </>
